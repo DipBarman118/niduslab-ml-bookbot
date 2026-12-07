@@ -1,0 +1,242 @@
+[
+  {
+    "id": "T1",
+    "category": "text",
+    "question": "What is data leakage, and what classic example does the book give?",
+    "ground_truth": "Data leakage occurs when information that would not be available at prediction time, or information from evaluation data, finds its way into training, making a model appear much better than it really is. The classic example is calculating feature averages for scaling on the full dataset before splitting it.",
+    "expected_keywords": ["evaluation", "training", "scaling", "full dataset", "before splitting"],
+    "expected_page": 24,
+    "expected_type": "text",
+    "expected_label": ""
+  },
+  {
+    "id": "T2",
+    "category": "text",
+    "question": "Why does Laplace smoothing add a small imaginary count to every feature value in every class in Naïve Bayes?",
+    "ground_truth": "Laplace (add-one) smoothing prevents a feature value never seen with a class during training from receiving a probability of exactly zero, which would otherwise veto that class outright.",
+    "expected_keywords": ["zero", "never seen", "veto"],
+    "expected_page": 31,
+    "expected_type": "text",
+    "expected_label": ""
+  },
+  {
+    "id": "T3",
+    "category": "text",
+    "question": "Is a neural network's objective function convex, like linear regression and support vector machines?",
+    "ground_truth": "No. While linear regression, logistic regression, and support vector machines have convex objectives (single bowl with no misleading local dips), neural networks do not have convex objectives.",
+    "expected_keywords": ["no", "convex", "neural networks"],
+    "expected_page": 12,
+    "expected_type": "text",
+    "expected_label": ""
+  },
+  {
+    "id": "T4",
+    "category": "text",
+    "question": "What is the difference between soft assignment and hard assignment in clustering, and which algorithm does each?",
+    "ground_truth": "Hard assignment places each example in exactly one cluster, as k-means does. Soft assignment gives each example a degree of membership (responsibility) in every cluster, as a Gaussian mixture model (GMM) does.",
+    "expected_keywords": ["one cluster", "k-means", "membership", "Gaussian mixture"],
+    "expected_page": 44,
+    "expected_type": "text",
+    "expected_label": ""
+  },
+  {
+    "id": "T5",
+    "category": "text",
+    "question": "Why does the book advise using t-SNE and UMAP for exploration rather than as inputs to a predictive model?",
+    "ground_truth": "Nonlinear embedding methods such as t-SNE and UMAP keep similar examples close together for visualising clusters, but they distort global distances, so they are used for exploration rather than as model inputs.",
+    "expected_keywords": ["distort", "global distances", "exploration"],
+    "expected_page": 45,
+    "expected_type": "text",
+    "expected_label": ""
+  },
+  {
+    "id": "TB1",
+    "category": "table",
+    "question": "Which algorithms are slow to scale to big data?",
+    "ground_truth": "k-nearest neighbours (k-NN) and kernel SVM are listed as 'slow' to scale to big data in Table A.1.1.",
+    "expected_keywords": ["k-nearest", "kernel SVM", "slow"],
+    "expected_page": 47,
+    "expected_type": "table",
+    "expected_label": "Table A.1.1"
+  },
+  {
+    "id": "TB2",
+    "category": "table",
+    "question": "Does ridge regression set weights to exactly zero?",
+    "ground_truth": "No. According to Table 3.5.1 (and Section 3.5), ridge regression shrinks weights smoothly towards zero but does not set weights to exactly zero; only lasso regression sets weights to exactly zero.",
+    "expected_keywords": ["no", "lasso", "zero"],
+    "expected_page": 18,
+    "expected_type": "table",
+    "expected_label": "Table 3.5.1"
+  },
+  {
+    "id": "TB3",
+    "category": "table",
+    "question": "According to Table 7.2.1, how do bagging/random forests and gradient boosting differ in their typical base learner and what error component they mainly reduce?",
+    "ground_truth": "Bagging / random forests typically use deep trees and mainly reduce variance, whereas gradient boosting typically uses shallow trees and mainly reduces bias.",
+    "expected_keywords": ["deep trees", "variance", "shallow trees", "bias"],
+    "expected_page": 35,
+    "expected_type": "table",
+    "expected_label": "Table 7.2.1"
+  },
+  {
+    "id": "TB4",
+    "category": "table",
+    "question": "Which activation functions in Table 8.2.1 saturate, and what are their output ranges?",
+    "ground_truth": "Sigmoid (output range 0 to 1) and tanh (output range -1 to 1) are noted as saturating in Table 8.2.1.",
+    "expected_keywords": ["sigmoid", "0 to 1", "tanh", "1"],
+    "expected_page": 40,
+    "expected_type": "table",
+    "expected_label": "Table 8.2.1"
+  },
+  {
+    "id": "TB5",
+    "category": "table",
+    "question": "In Table A.1.1, which algorithms have high interpretability, and do they need feature scaling?",
+    "ground_truth": "Linear / logistic regression (needs scaling: yes) and decision tree (needs scaling: no) both have high interpretability.",
+    "expected_keywords": ["linear", "decision tree", "yes", "no"],
+    "expected_page": 47,
+    "expected_type": "table",
+    "expected_label": "Table A.1.1"
+  },
+  {
+    "id": "F1",
+    "category": "figure",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "ground_truth": "No, reject. In Figure 7.1.1, 'Income above 40k?' = yes goes to 'Debt ratio above 0.45?'. Since 0.5 is above 0.45, the branch leads to Reject.",
+    "expected_keywords": ["reject", "0.45"],
+    "expected_page": 33,
+    "expected_type": "figure",
+    "expected_label": "Figure 7.1.1"
+  },
+  {
+    "id": "F2",
+    "category": "figure",
+    "question": "What is the exact fitted line equation shown inside Figure 3.2.1?",
+    "ground_truth": "The fitted least-squares line shown in Figure 3.2.1 is y_hat = 1.91x + 3.43.",
+    "expected_keywords": ["1.91", "3.43"],
+    "expected_page": 16,
+    "expected_type": "figure",
+    "expected_label": "Figure 3.2.1"
+  },
+  {
+    "id": "F3",
+    "category": "figure",
+    "question": "In Figure 5.3.1, which classifier achieves the higher AUC on the test data, and what are the exact AUC values for both classifiers?",
+    "ground_truth": "k-NN (k=15) achieves the higher AUC at 0.95, compared with Logistic regression at 0.86.",
+    "expected_keywords": ["0.95", "0.86", "k-NN"],
+    "expected_page": 27,
+    "expected_type": "figure",
+    "expected_label": "Figure 5.3.1"
+  },
+  {
+    "id": "F4",
+    "category": "figure",
+    "question": "Around which epoch does Figure 5.5.1 mark the early stopping point, and what happens to validation loss after that?",
+    "ground_truth": "Figure 5.5.1 marks the early stop vertical dashed line around epoch 75 (75-76), where validation loss reaches its minimum (~0.17); after that point, validation loss begins rising slightly while training loss keeps falling, signalling overfitting.",
+    "expected_keywords": ["75", "rising", "overfitting"],
+    "expected_page": 27,
+    "expected_type": "figure",
+    "expected_label": "Figure 5.5.1"
+  },
+  {
+    "id": "F5",
+    "category": "figure",
+    "question": "How many layers, units per layer, and total parameters (weights and biases) are in the neural network shown in Figure 8.1.1?",
+    "ground_truth": "Figure 8.1.1 shows a 3-4-4-2 fully connected network (3 inputs, two hidden layers of 4 units each, and 2 outputs) with 46 parameters in total: 3*4 + 4*4 + 4*2 = 36 weights plus 4 + 4 + 2 = 10 biases.",
+    "expected_keywords": ["3", "4", "2", "46", "36", "10"],
+    "expected_page": 39,
+    "expected_type": "figure",
+    "expected_label": "Figure 8.1.1"
+  },
+  {
+    "id": "C1",
+    "category": "calculation",
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "ground_truth": "Using the house-price model on PDF p. 16 (intercept 40, area weight 2.1, age weight -1.5): 40 + 2.1 * 70 - 1.5 * 5 = 40 + 147 - 7.5 = 179.5 thousand dollars, or $179,500.",
+    "expected_keywords": ["179.5", "179,500"],
+    "expected_page": 16,
+    "expected_type": "text",
+    "expected_label": ""
+  },
+  {
+    "id": "C2",
+    "category": "calculation",
+    "question": "In the medical-test example (95% detection rate, 5% false positive rate), what percentage of positive test results are true cases if the disease affects 10% of the population?",
+    "ground_truth": "Out of 10,000 people, 1,000 are ill (950 test positive) and 9,000 are healthy (450 test positive). Total positive results = 1,400. True cases = 950 / 1,400 = 0.6786, or about 67.9%.",
+    "expected_keywords": ["950", "1,400", "67.86"],
+    "expected_page": 11,
+    "expected_type": "text",
+    "expected_label": ""
+  },
+  {
+    "id": "C3",
+    "category": "calculation",
+    "question": "If the fraud detector's threshold is lowered so that it flags 300 transactions and 95 of them are truly fraudulent (out of 100 total frauds), calculate its precision and recall.",
+    "ground_truth": "Precision = TP / (TP + FP) = 95 / 300 = 0.3167 (31.7%). Recall = TP / (TP + FN) = 95 / 100 = 0.95 (95%).",
+    "expected_keywords": ["31.7", "95"],
+    "expected_page": 26,
+    "expected_type": "table",
+    "expected_label": "Table 5.3.2"
+  },
+  {
+    "id": "C4",
+    "category": "calculation",
+    "question": "Using the book's gradient descent update rule, if the old weight is 2.5, the learning rate is 0.1, and the gradient is 4.0, what is the new weight?",
+    "ground_truth": "new weight = old weight - learning rate * gradient = 2.5 - 0.1 * 4.0 = 2.1.",
+    "expected_keywords": ["2.1"],
+    "expected_page": 13,
+    "expected_type": "formula",
+    "expected_label": ""
+  },
+  {
+    "id": "C5",
+    "category": "calculation",
+    "question": "Using the book's sigmoid formula, what probability does a logistic regression score of z = 2.0 produce?",
+    "ground_truth": "sigmoid(2.0) = 1 / (1 + exp(-2.0)) = 0.8808 (about 88.1%).",
+    "expected_keywords": ["0.88", "88.1"],
+    "expected_page": 20,
+    "expected_type": "formula",
+    "expected_label": ""
+  },
+  {
+    "id": "O1",
+    "category": "out_of_book",
+    "question": "How does LoRA (Low-Rank Adaptation) reduce fine-tuning memory for large language models?",
+    "ground_truth": "Not covered in Machine Learning Essentials (must refuse and return empty sources).",
+    "expected_keywords": ["not covered", "don't know", "does not"],
+    "expected_page": null,
+    "expected_type": null,
+    "expected_label": ""
+  },
+  {
+    "id": "O2",
+    "category": "out_of_book",
+    "question": "How does AdamW decouple weight decay from the adaptive gradient update?",
+    "ground_truth": "Not covered in Machine Learning Essentials (the book mentions Adam briefly but does not cover AdamW or decoupled weight decay).",
+    "expected_keywords": ["not covered", "don't know", "does not"],
+    "expected_page": null,
+    "expected_type": null,
+    "expected_label": ""
+  },
+  {
+    "id": "O3",
+    "category": "out_of_book",
+    "question": "What is the architecture of BERT and how many layers does BERT-Base have?",
+    "ground_truth": "Not covered in Machine Learning Essentials (must refuse and return empty sources).",
+    "expected_keywords": ["not covered", "don't know", "does not"],
+    "expected_page": null,
+    "expected_type": null,
+    "expected_label": ""
+  },
+  {
+    "id": "O4",
+    "category": "out_of_book",
+    "question": "How do SHAP values use Shapley values from cooperative game theory to explain model predictions?",
+    "ground_truth": "Not covered in Machine Learning Essentials (must refuse and return empty sources).",
+    "expected_keywords": ["not covered", "don't know", "does not"],
+    "expected_page": null,
+    "expected_type": null,
+    "expected_label": ""
+  }
+]

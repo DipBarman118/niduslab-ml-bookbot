@@ -1,0 +1,22 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Local indexes & generated figure renders
+storage/
+data/figure_renders/
+eval/results/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
